@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Yellow Green (Primary) */
+  --color-y-50: #f6fce9;
+  --color-y-100: #ebf9cf;
+  --color-y-200: #d6f2a4;
+  --color-y-300: #b8e96e;
+  --color-y-400: #9cd941;
+  --color-y-500: #7dbf22;
+  --color-y-600: #609917;
+  --color-y-700: #497415;
+  --color-y-800: #3d5c17;
+  --color-y-900: #344d19;
+  --color-y-950: #182b06;
+
+  /* Neutral */
+  --color-n-50: #fafafa;
+  --color-n-100: #f4f4f5;
+  --color-n-200: #e4e7e4;
+  --color-n-300: #d4d8d5;
+  --color-n-400: #a0aba3;
+  --color-n-500: #707b73;
+  --color-n-600: #515c54;
+  --color-n-700: #3e4740;
+  --color-n-800: #2c302d;
+  --color-n-900: #181b19;
+  --color-n-950: #0d0f0e;
+
+  /* Rangitoto (Secondary - Forest Moss) */
+  --color-r-50: #f3f7ee;
+  --color-r-100: #e5edda;
+  --color-r-200: #cddeb9;
+  --color-r-300: #adc78f;
+  --color-r-400: #8fb16a;
+  --color-r-500: #71954d;
+  --color-r-600: #57763a;
+  --color-r-700: #445b30;
+  --color-r-800: #394a2a;
+  --color-r-900: #2e3b24;
+  --color-r-950: #172210;
+
+  /* Gooseberry (Accent) */
+  --color-a-50: #f9faec;
+  --color-a-100: #f2f4d0;
+  --color-a-200: #e7eaa5;
+  --color-a-300: #d3d95d;
+  --color-a-400: #cacf46;
+  --color-a-500: #b6ba2f;
+  --color-a-600: #9a9924;
+
+  /* States */
+  --color-s-1: #059669;
+  --color-s-2: #098860;
+  --color-s-10: rgba(9, 136, 96, 0.08);
+
+  --color-w-1: #ea8c1c;
+  --color-w-2: #da8219;
+  --color-w-10: rgba(218, 130, 25, 0.08);
+
+  --color-i-1: #2563eb;
+  --color-i-2: #275ac9;
+  --color-i-10: rgba(39, 90, 201, 0.08);
+
+  --color-e-1: #dc2626;
+  --color-e-2: #c53030;
+  --color-e-10: rgba(197, 48, 48, 0.08);
+
+  /* Surface and Border tokens */
+  --bg-surface: var(--color-n-50);
+  --bg-card: #ffffff;
+  --border-color: var(--color-n-200);
+  --text-main: var(--color-n-950);
+  --text-muted: var(--color-n-600);
+}
+
+.dark {
+  /* Inverted in dark mode according to Figma */
+  --color-y-50: #182b06;
+  --color-y-100: #344d19;
+  --color-y-200: #3d5c17;
+  --color-y-300: #497415;
+  --color-y-400: #609917;
+  --color-y-500: #7dbf22;
+  --color-y-600: #9cd941;
+  --color-y-700: #b8e96e;
+  --color-y-800: #d6f2a4;
+  --color-y-900: #ebf9cf;
+  --color-y-950: #f6fce9;
+
+  --color-n-50: #0d0f0e;
+  --color-n-100: #181b19;
+  --color-n-200: #2c302d;
+  --color-n-300: #3e4740;
+  --color-n-400: #515c54;
+  --color-n-500: #707b73;
+  --color-n-600: #a0aba3;
+  --color-n-700: #d4d8d5;
+  --color-n-800: #e4e7e4;
+  --color-n-900: #f4f4f5;
+  --color-n-950: #fafafa;
+
+  --color-r-50: #172210;
+  --color-r-100: #2e3b24;
+  --color-r-200: #394a2a;
+  --color-r-300: #445b30;
+  --color-r-400: #57763a;
+  --color-r-500: #71954d;
+  --color-r-600: #8fb16a;
+  --color-r-700: #adc78f;
+  --color-r-800: #cddeb9;
+  --color-r-900: #e5edda;
+  --color-r-950: #f3f7ee;
+
+  --color-a-50: #9a9924;
+  --color-a-100: #b6ba2f;
+  --color-a-200: #cacf46;
+  --color-a-300: #d3d95d;
+  --color-a-400: #e7eaa5;
+  --color-a-500: #f2f4d0;
+  --color-a-600: #f9faec;
+
+  /* Surface and Border tokens */
+  --bg-surface: #0c0e0d;
+  --bg-card: #181b19;
+  --border-color: #2c302d;
+  --text-main: #fafafa;
+  --text-muted: #a0aba3;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-n-400);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-n-600);
+}
