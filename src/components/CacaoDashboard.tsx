@@ -9,7 +9,9 @@ import {
   AlertTriangle,
   Info,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ShieldAlert,
+  Calendar
 } from 'lucide-react';
 import { User, WeightUnit } from '../types';
 
@@ -31,7 +33,7 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
   const [searchFilter, setSearchFilter] = useState('');
   const [activeTooltip, setActiveTooltip] = useState<number | null>(null);
 
-  // Accordion state for 4 Alertas
+  // Accordions for Alertas
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({
     calidad: true,
     reporte: false,
@@ -45,7 +47,7 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
 
   const isQQ = unit === 'qq';
 
-  // EXACT FIGURES FROM FIGMA CACAO-2.1 (TONELADAS) AND CACAO-2.2 (QUINTALES)
+  // 10 KPIS FROM FIGMA CACAO-2.1 & CACAO-2.2
   const kpis = [
     {
       id: 1,
@@ -105,9 +107,9 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
       id: 7,
       title: 'Exportado (EUDR Ready)',
       val: isQQ ? '70.435 qq' : '3.240 t',
-      badge: '67,2% del seco',
+      badge: '67,2% del total',
       badgeType: 'neutral',
-      subtext: 'Hacia Europa & Norteamérica',
+      subtext: 'Libre deforestación',
       definition: 'Volumen despachado a puertos internacionales con certificados aduaneros.'
     },
     {
@@ -122,7 +124,7 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
     {
       id: 9,
       title: 'Productores activos',
-      val: '5.380 familias',
+      val: '5.380 Familias',
       badge: 'Óptimo (+0.8%)',
       badgeType: 'info',
       subtext: 'Censo georreferenciado activo',
@@ -134,37 +136,37 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
       val: '96 entidades',
       badge: 'Óptimo (+0.8%)',
       badgeType: 'info',
-      subtext: 'Puntos de pesaje certificados',
+      subtext: 'En 5 zonas agroforestales',
       definition: 'Asociaciones de productores con báscula electrónica calibrada conectada a TRAZA.'
     }
   ];
 
-  // EXACT MONTHLY DATA (ENE - SEP 2026) FROM FIGMA CACAO-2.1 & CACAO-2.2
+  // MONTHLY LINE CHART DATA (ENE - SEP 2026)
   const monthlyData = isQQ
     ? [
-        { month: 'Ene', val: '85.000', heightPct: 70 },
-        { month: 'Feb', val: '78.696', heightPct: 65 },
-        { month: 'Mar', val: '75.652', heightPct: 62 },
-        { month: 'Abr', val: '85.870', heightPct: 71 },
-        { month: 'May', val: '95.217', heightPct: 78 },
-        { month: 'Jun', val: '102.174', heightPct: 84 },
-        { month: 'Jul', val: '90.217', heightPct: 74 },
-        { month: 'Ago', val: '98.696', heightPct: 81 },
-        { month: 'Sep *', val: '104.783 qq', heightPct: 87, current: true }
+        { month: 'Ene', label: '85.000', y: 150 },
+        { month: 'Feb', label: '78.696', y: 175 },
+        { month: 'Mar', label: '75.652', y: 190 },
+        { month: 'Abr', label: '85.870', y: 145 },
+        { month: 'May', label: '95.217', y: 105 },
+        { month: 'Jun', label: '102.174', y: 80 },
+        { month: 'Jul', label: '90.217', y: 130 },
+        { month: 'Ago', label: '98.696', y: 95 },
+        { month: 'Sep *', label: '104.783 qq', y: 65, current: true }
       ]
     : [
-        { month: 'Ene', val: '3.910', heightPct: 70 },
-        { month: 'Feb', val: '3.620', heightPct: 65 },
-        { month: 'Mar', val: '3.480', heightPct: 62 },
-        { month: 'Abr', val: '3.950', heightPct: 71 },
-        { month: 'May', val: '4.380', heightPct: 78 },
-        { month: 'Jun', val: '4.700', heightPct: 84 },
-        { month: 'Jul', val: '4.150', heightPct: 74 },
-        { month: 'Ago', val: '4.540', heightPct: 81 },
-        { month: 'Sep *', val: '4.820 t', heightPct: 87, current: true }
+        { month: 'Ene', label: '3.910', y: 150 },
+        { month: 'Feb', label: '3.620', y: 175 },
+        { month: 'Mar', label: '3.480', y: 190 },
+        { month: 'Abr', label: '3.950', y: 145 },
+        { month: 'May', label: '4.380', y: 105 },
+        { month: 'Jun', label: '4.700', y: 80 },
+        { month: 'Jul', label: '4.150', y: 130 },
+        { month: 'Ago', label: '4.540', y: 95 },
+        { month: 'Sep *', label: '4.820 t', y: 65, current: true }
       ];
 
-  // EXACT ACOPIO POR ZONA FROM FIGMA CACAO-2.1 & CACAO-2.2
+  // ACOPIO POR ZONA
   const totalAcopio = isQQ ? '100.217 qq' : '4.610 t';
   const zones = [
     { 
@@ -206,12 +208,12 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
       name: 'Península de San Elías y Archipiélago del Sur', 
       val: '', 
       pct: '', 
-      desc: 'Falla de enlace satelital >48h (No indica producción cero)', 
+      desc: 'Falta de enlaces satelitales +48h (No incluye producción rural)', 
       status: 'sin_reporte' 
     }
   ];
 
-  // EXACT TOP 5 COOPERATIVAS FROM FIGMA CACAO-2.1 & CACAO-2.2
+  // TOP 5 COOPERATIVAS
   const cooperatives = [
     { 
       rank: 1, 
@@ -245,7 +247,7 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
     }
   ];
 
-  // EXACT RECORRIDO DEL PRODUCTO (6 PASOS) FROM FIGMA CACAO-2.1 & CACAO-2.2
+  // RECORRIDO DEL PRODUCTO (6 PASOS)
   const productJourney = [
     {
       step: 'Paso 1 · Finca',
@@ -292,73 +294,75 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
   ];
 
   return (
-    <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8">
+    <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 bg-n-50 text-n-950 transition-colors">
       
-      {/* ========================================================================= */}
-      {/* 1. TOOLBAR SUPERIOR: BUSCAR CENTRO DE ACOPIO + SELECTOR DE PERÍODO */}
-      {/* ========================================================================= */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+      {/* 1. TOOLBAR SUPERIOR: BUSCADOR + PERÍODO */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-n-200">
         
         {/* BUSCADOR */}
         <div className="relative w-full sm:max-w-xs">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-n-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchFilter}
             onChange={e => setSearchFilter(e.target.value)}
             placeholder="Buscar centro de acopio..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#8BC34A]"
+            className="w-full pl-9 pr-4 py-2 rounded-xl border border-n-200 bg-n-100 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 transition-colors"
           />
         </div>
 
         {/* SELECTOR DE PERÍODO */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 mr-1">
+          <span className="text-xs font-bold text-n-500 mr-1">
             Periodo:
           </span>
-          <div className="flex items-center bg-[#EDEBE4] dark:bg-neutral-800 p-1 rounded-xl border border-neutral-200 dark:border-neutral-700">
-            {['Día', 'Semana', 'Mes', 'Trimestre', 'Año', 'Rango personalizado'].map(p => (
+          <div className="flex items-center bg-n-100 p-1 rounded-xl border border-n-200">
+            {['Día', 'Semana', 'Mes', 'Trimestre', 'Año'].map(p => (
               <button
                 key={p}
                 onClick={() => setSelectedPeriod(p)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   selectedPeriod === p
-                    ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                    ? 'bg-n-50 text-n-950 border border-n-200 shadow-xs'
+                    : 'text-n-500 hover:text-n-900'
                 }`}
               >
                 {p}
               </button>
             ))}
           </div>
+
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-n-200 bg-n-100 hover:bg-n-200/50 text-n-950 text-xs font-bold transition-colors">
+            <Calendar className="w-3.5 h-3.5 text-n-500" />
+            <span className="hidden sm:inline">Rango personalizado</span>
+          </button>
         </div>
 
       </div>
 
-      {/* ========================================================================= */}
       {/* 2. BREADCRUMB & CABECERA: RESUMEN DE CACAO + UNIDAD DE VOLUMEN + GENERAR REPORTE */}
-      {/* ========================================================================= */}
       <div className="my-6">
         
-        {/* BREADCRUMB (FIGMA I4559:17313) */}
-        <nav className="flex items-center gap-2 mb-3 text-xs font-bold text-neutral-500 dark:text-neutral-400">
+        {/* BREADCRUMB */}
+        <nav className="flex items-center gap-2 mb-3 text-xs font-bold text-n-500">
           <button
             onClick={onNavigateToAntesala}
-            className="hover:underline text-neutral-600 dark:text-neutral-300"
+            className="hover:underline text-n-600"
           >
             Cadena de Productividad
           </button>
           <span>/</span>
-          <span className="text-neutral-900 dark:text-white">Cacao</span>
+          <span className="text-n-950 font-bold">Cacao</span>
         </nav>
 
         {/* HEADER PRINCIPAL */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-n-200">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight">
-              Resumen de Cacao
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-n-950 tracking-tight flex items-center gap-2">
+              <span>Resumen de Cacao</span>
+              <ChevronDown className="w-5 h-5 text-n-400" />
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs sm:text-sm text-n-500 mt-1">
               Año · ene – sep 2026 · Datos actualizados hace 2 horas · Volúmenes en {isQQ ? 'quintales (qq)' : 'toneladas (t)'}
             </p>
           </div>
@@ -366,18 +370,18 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
           {/* DERECHA: SELECTOR DE UNIDAD + BOTÓN GENERAR REPORTE */}
           <div className="flex flex-wrap items-center gap-3">
             
-            {/* SELECTOR SEGMENTADO DE UNIDAD (FIGMA 4523:2266 / 4559:18618) */}
+            {/* SELECTOR SEGMENTADO DE UNIDAD */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 hidden sm:inline">
-                Unidad de Volumen (1 qq = 46 kg):
+              <span className="text-xs font-bold text-n-500 hidden sm:inline">
+                Unidad de Volumen: <span className="font-normal text-n-400">(1 qq = 46 kg)</span>
               </span>
-              <div className="flex items-center bg-[#EDEBE4] dark:bg-neutral-800 p-1 rounded-xl border border-neutral-200 dark:border-neutral-700">
+              <div className="flex items-center bg-n-100 p-1 rounded-xl border border-n-200">
                 <button
                   onClick={() => setUnit('t')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     unit === 't'
-                      ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                      ? 'bg-n-50 text-n-950 border border-n-200 shadow-xs'
+                      : 'text-n-500 hover:text-n-900'
                   }`}
                 >
                   Toneladas
@@ -386,8 +390,8 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
                   onClick={() => setUnit('qq')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     unit === 'qq'
-                      ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                      ? 'bg-n-50 text-n-950 border border-n-200 shadow-xs'
+                      : 'text-n-500 hover:text-n-900'
                   }`}
                 >
                   Quintales
@@ -395,10 +399,10 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
               </div>
             </div>
 
-            {/* BOTÓN VERDE "GENERAR REPORTE" (FIGMA I4523:2272) */}
+            {/* BOTÓN VERDE LIMA "GENERAR REPORTE" */}
             <button
               onClick={() => onNavigateToReports({ chain: 'Cacao', period: 'Septiembre 2026', unit })}
-              className="px-5 py-2.5 rounded-xl bg-[#8BC34A] hover:bg-[#7CB342] active:bg-[#689F38] text-neutral-950 font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-y-400 hover:bg-y-500 active:bg-y-600 text-n-950 font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2 cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>Generar reporte</span>
@@ -409,29 +413,27 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
 
       </div>
 
-      {/* ========================================================================= */}
-      {/* 3. PRODUCCIÓN Y BENEFICIO (SEPTIEMBRE 2026) — 10 KPIS EN 2 FILAS DE 5 */}
-      {/* ========================================================================= */}
+      {/* 3. PRODUCCIÓN Y BENEFICIO (SEPTIEMBRE 2026) — 10 KPIS */}
       <div className="my-8">
         <div className="flex items-center gap-2.5 mb-4">
-          <h2 className="text-lg font-black text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-extrabold text-n-950">
             Producción y Beneficio
           </h2>
-          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EDEBE4] dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-n-100 text-n-600 border border-n-200">
             Septiembre 2026
           </span>
         </div>
 
-        {/* GRILLA DE 10 KPIS */}
+        {/* GRILLA DE 10 KPIS EN 2 FILAS */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {kpis.map((kpi) => (
             <div
               key={kpi.id}
-              className="p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs relative flex flex-col justify-between hover:border-[#8BC34A] transition-colors"
+              className="p-4 rounded-2xl border border-n-200 bg-n-100 shadow-xs relative flex flex-col justify-between hover:border-n-300 transition-colors"
             >
               <div>
                 <div className="flex items-start justify-between gap-1 mb-1">
-                  <span className="text-xs font-bold text-neutral-600 dark:text-neutral-400 line-clamp-1">
+                  <span className="text-xs font-bold text-n-600 line-clamp-1">
                     {kpi.title}
                   </span>
                   
@@ -442,39 +444,39 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
                       onClick={() => setActiveTooltip(activeTooltip === kpi.id ? null : kpi.id)}
                       onMouseEnter={() => setActiveTooltip(kpi.id)}
                       onMouseLeave={() => setActiveTooltip(null)}
-                      className="p-0.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+                      className="p-0.5 text-n-400 hover:text-n-700"
                       title="Ver definición técnica"
                     >
                       <Info className="w-3.5 h-3.5" />
                     </button>
 
                     {activeTooltip === kpi.id && (
-                      <div className="absolute right-0 bottom-full mb-2 w-60 p-3 rounded-xl bg-neutral-900 text-white text-[11px] leading-relaxed shadow-xl z-40 border border-neutral-700 pointer-events-none">
-                        <p className="font-bold text-[#B0E54D] mb-1">{kpi.title}</p>
+                      <div className="absolute right-0 bottom-full mb-2 w-60 p-3 rounded-xl bg-n-900 text-n-50 text-[11px] leading-relaxed shadow-xl z-40 border border-n-700 pointer-events-none">
+                        <p className="font-bold text-y-400 mb-1">{kpi.title}</p>
                         <p>{kpi.definition}</p>
                       </div>
                     )}
                   </div>
                 </div>
 
-                <p className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white tracking-tight mt-0.5">
+                <p className="text-xl sm:text-2xl font-black text-n-950 tracking-tight mt-0.5">
                   {kpi.val}
                 </p>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+              <div className="mt-3 pt-2 border-t border-n-200">
                 <div className="flex items-center gap-1.5">
-                  <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${
                     kpi.badgeType === 'positive'
-                      ? 'bg-[#E8F5E9] text-[#2E7D32] dark:bg-[#122A16] dark:text-[#A5D6A7]'
+                      ? 'bg-s-10 text-s-1 border-s-1/30'
                       : kpi.badgeType === 'info'
-                      ? 'bg-[#E1F5FE] text-[#0277BD] dark:bg-[#0D2538] dark:text-[#81D4FA]'
-                      : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
+                      ? 'bg-i-10 text-i-1 border-i-1/30'
+                      : 'bg-n-200/50 text-n-600 border-n-300'
                   }`}>
                     {kpi.badge}
                   </span>
                 </div>
-                <p className="text-[10px] text-neutral-400 dark:text-neutral-500 mt-1 truncate">
+                <p className="text-[10px] text-n-500 mt-1 truncate">
                   {kpi.subtext}
                 </p>
               </div>
@@ -484,89 +486,131 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
         </div>
       </div>
 
-      {/* ========================================================================= */}
       {/* 4. EVOLUCIÓN MENSUAL (GRÁFICO ÁREA/LÍNEA MARRÓN CACAO) */}
-      {/* ========================================================================= */}
-      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs">
+      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-n-200 bg-n-100 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h2 className="text-lg font-black text-neutral-900 dark:text-white flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-[#5C3A21]" />
+            <h2 className="text-lg font-extrabold text-n-950 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-[#A46434]" />
               Evolución Mensual de Producción de Cacao Seco (2026)
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs text-n-500 mt-0.5">
               {isQQ
                 ? 'Datos consolidados de Enero a Septiembre · Acumulado anual: 796.739 qq'
-                : 'Datos consolidados de Enero a Septiembre · Acumulado anual: 36.650 t'}
+                : 'Datos consolidados de Enero a Septiembre · Acumulado anual: 38.650 t'}
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs font-bold text-neutral-500">
+          <div className="flex items-center gap-4 text-xs font-bold text-n-500">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-[#5C3A21] inline-block" /> Grano Seco
+              <span className="w-3 h-3 rounded-full bg-[#A46434] inline-block" /> Grano Seco
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-0.5 bg-neutral-400 border-b border-dashed inline-block" />
+              <span className="w-3 h-0.5 bg-n-400 border-b border-dashed inline-block" />
               Meta ({isQQ ? '113.913 qq' : '5.240 t'})
             </span>
           </div>
         </div>
 
-        {/* BARRAS MENSUALES */}
-        <div className="h-60 flex items-end justify-between gap-2 sm:gap-4 pt-6 pb-2 px-2 relative">
+        {/* SVG LINE & AREA GRAPHIC WITH FIGMA COCOA PALETTE */}
+        <div className="relative w-full h-64 sm:h-72">
           
-          {/* LÍNEA DE META MENSUAL FIGMA */}
-          <div 
-            className="absolute left-0 right-0 border-b-2 border-dashed border-neutral-300 dark:border-neutral-700 pointer-events-none z-10"
-            style={{ bottom: '88%' }}
-          >
-            <span className="absolute right-2 -top-4 text-[10px] font-mono text-neutral-500 font-bold bg-white dark:bg-[#181b19] px-1">
-              Meta: {isQQ ? '113.913 qq' : '5.240 t'}
-            </span>
+          {/* HORIZONTAL GRID LINES IN --n-200 */}
+          <div className="absolute inset-0 flex flex-col justify-between pointer-events-none pb-8">
+            <div className="w-full border-b border-n-200 flex justify-between text-[10px] text-n-400">
+              <span>5.000 t</span>
+            </div>
+            <div className="w-full border-b border-n-200 flex justify-between text-[10px] text-n-400">
+              <span>4.000 t</span>
+            </div>
+            <div className="w-full border-b border-n-200 flex justify-between text-[10px] text-n-400">
+              <span>3.000 t</span>
+            </div>
+            <div className="w-full border-b border-n-200 flex justify-between text-[10px] text-n-400">
+              <span>2.000 t</span>
+            </div>
           </div>
 
-          {monthlyData.map(d => (
-            <div key={d.month} className="flex-1 flex flex-col items-center h-full justify-end group relative">
-              
-              {/* TOOLTIP ON HOVER */}
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 px-2 py-1 rounded bg-[#3E2714] text-white text-[10px] font-mono font-bold whitespace-nowrap shadow-md z-20 pointer-events-none">
-                {d.month}: {d.val}
-              </div>
+          {/* SVG VECTOR CURVE */}
+          <svg className="w-full h-full overflow-visible" viewBox="0 0 900 240" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cacaoAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#A46434" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#A46434" stopOpacity="0.0" />
+              </linearGradient>
+            </defs>
 
-              {/* BARRA COLOR MARRÓN CACAO */}
-              <div
-                className={`w-full max-w-[42px] rounded-t-lg transition-all duration-300 group-hover:brightness-110 ${
-                  d.current
-                    ? 'bg-gradient-to-t from-[#5C3A21] to-[#8D5B36] shadow-md'
-                    : 'bg-[#D7CCC8]/70 dark:bg-[#4E342E]/50'
-                }`}
-                style={{ height: `${d.heightPct}%` }}
-              />
+            {/* AREA UNDER PATH */}
+            <path
+              d="M 50 150 L 150 175 L 250 190 L 350 145 L 450 105 L 550 80 L 650 130 L 750 95 L 850 65 L 850 220 L 50 220 Z"
+              fill="url(#cacaoAreaGradient)"
+            />
 
-              {/* ETIQUETA MES */}
-              <span className={`text-xs mt-2 font-bold ${
-                d.current ? 'text-[#5C3A21] dark:text-[#D7CCC8]' : 'text-neutral-500'
-              }`}>
-                {d.month}
-              </span>
-            </div>
-          ))}
+            {/* LINE PATH */}
+            <path
+              d="M 50 150 L 150 175 L 250 190 L 350 145 L 450 105 L 550 80 L 650 130 L 750 95 L 850 65"
+              fill="none"
+              stroke="#A46434"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* DOTS AND DATA LABELS AT EACH POINT */}
+            {monthlyData.map((d, idx) => {
+              const cx = 50 + idx * 100;
+              const cy = d.y;
+              return (
+                <g key={d.month} className="cursor-pointer group">
+                  {/* DATA VALUE ABOVE DOT */}
+                  <text
+                    x={cx}
+                    y={cy - 12}
+                    textAnchor="middle"
+                    className="text-[11px] font-mono font-bold fill-n-950 transition-opacity"
+                  >
+                    {d.label}
+                  </text>
+
+                  {/* CIRCLE DOT */}
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={d.current ? 5 : 4}
+                    fill={d.current ? "#A46434" : "var(--n-100)"}
+                    stroke="#A46434"
+                    strokeWidth={d.current ? "3" : "2"}
+                  />
+
+                  {/* X-AXIS MONTH LABEL */}
+                  <text
+                    x={cx}
+                    y={235}
+                    textAnchor="middle"
+                    className={`text-[12px] font-bold ${
+                      d.current ? 'fill-n-950 font-black' : 'fill-n-500'
+                    }`}
+                  >
+                    {d.month}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 5. ACOPIO POR ZONA Y TOP 5 COOPERATIVAS (FIGMA: 4559:18853 a 4559:18976) */}
-      {/* ========================================================================= */}
+      {/* 5. ACOPIO POR ZONA Y TOP 5 COOPERATIVAS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8">
         
         {/* COLUMNA IZQUIERDA: ACOPIO POR ZONA */}
-        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs">
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-n-200 bg-n-100 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-lg font-black text-neutral-900 dark:text-white flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-[#8BC34A]" />
-                Acopio por Zona (Total: {totalAcopio})
+              <h2 className="text-lg font-extrabold text-n-950 flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-y-600" />
+                Acopio por Zona <span className="text-xs font-normal text-n-500">(Total: {totalAcopio})</span>
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              <p className="text-xs text-n-500 mt-0.5">
                 Por volumen acopiado
               </p>
             </div>
@@ -581,19 +625,19 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
                   key={zone.name}
                   className={`p-3.5 rounded-xl border transition-all ${
                     isSinReporte
-                      ? 'bg-[#FFF6E5] dark:bg-[#2C210E] border-[#F5C26B] dark:border-[#8E641B]'
-                      : 'bg-[#FAF9F5] dark:bg-neutral-800/40 border-neutral-200 dark:border-neutral-800'
+                      ? 'bg-w-10 border-w-1/40'
+                      : 'bg-n-50 border-n-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-1.5">
                     <div>
                       <span className={`text-xs font-bold ${
-                        isSinReporte ? 'text-[#7A4B00] dark:text-[#FFD382]' : 'text-neutral-900 dark:text-white'
+                        isSinReporte ? 'text-w-1' : 'text-n-950'
                       }`}>
                         {zone.name}
                       </span>
                       {isSinReporte && (
-                        <p className="text-[11px] text-[#8C5700] dark:text-[#FFC666] mt-0.5 font-medium">
+                        <p className="text-[11px] text-n-500 mt-0.5 font-medium">
                           {zone.desc}
                         </p>
                       )}
@@ -601,15 +645,15 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
 
                     <div className="text-right">
                       {isSinReporte ? (
-                        <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-[#FDE2B0] text-[#7A4B00] dark:bg-[#5E3C00] dark:text-[#FFD382]">
+                        <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-w-10 text-w-1 border border-w-1">
                           Sin reporte
                         </span>
                       ) : (
                         <div>
-                          <span className="text-xs font-black text-neutral-900 dark:text-white font-mono">
+                          <span className="text-xs font-black text-n-950 font-mono">
                             {zone.val}
                           </span>
-                          <span className="text-[11px] text-neutral-500 ml-1.5 font-bold">
+                          <span className="text-[11px] text-n-500 ml-1.5 font-bold">
                             {zone.pct}
                           </span>
                         </div>
@@ -618,9 +662,9 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
                   </div>
 
                   {!isSinReporte && (
-                    <div className="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-700 overflow-hidden mt-2">
+                    <div className="w-full h-2 rounded-full bg-n-200 overflow-hidden mt-2">
                       <div
-                        className="h-full rounded-full bg-[#8BC34A] transition-all duration-500"
+                        className="h-full rounded-full bg-comp-1 transition-all duration-500"
                         style={{ width: `${zone.widthPct}%` }}
                       />
                     </div>
@@ -632,13 +676,13 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
         </div>
 
         {/* COLUMNA DERECHA: TOP 5 COOPERATIVAS */}
-        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs">
+        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-n-200 bg-n-100 shadow-xs">
           <div className="mb-4">
-            <h2 className="text-lg font-black text-neutral-900 dark:text-white flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-[#8BC34A]" />
+            <h2 className="text-lg font-extrabold text-n-950 flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-y-600" />
               Top 5 Cooperativas
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs text-n-500 mt-0.5">
               Por volumen acopiado
             </p>
           </div>
@@ -647,24 +691,24 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
             {cooperatives.map((coop) => (
               <div
                 key={coop.name}
-                className="p-3.5 rounded-xl border border-neutral-100 dark:border-neutral-800 bg-[#FAF9F5] dark:bg-neutral-800/40 flex items-center justify-between"
+                className="p-3.5 rounded-xl border border-n-200 bg-n-50 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#8BC34A]/20 text-[#2E7D32] dark:text-[#A5D6A7] font-black text-xs flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-n-200 text-n-950 font-black text-xs flex items-center justify-center shrink-0">
                     {coop.rank}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-neutral-900 dark:text-white">
+                    <p className="text-xs font-bold text-n-950">
                       {coop.name}
                     </p>
-                    <p className="text-[11px] text-neutral-400">
+                    <p className="text-[11px] text-n-500">
                       {coop.zone}
                     </p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-xs font-black text-neutral-900 dark:text-white font-mono">
+                  <span className="text-xs font-black text-n-950 font-mono">
                     {coop.val}
                   </span>
                 </div>
@@ -675,16 +719,14 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
 
       </div>
 
-      {/* ========================================================================= */}
-      {/* 6. RECORRIDO DEL PRODUCTO (6 PASOS HORIZONTALES FIGMA) */}
-      {/* ========================================================================= */}
-      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs">
+      {/* 6. RECORRIDO DEL PRODUCTO (6 PASOS HORIZONTALES) */}
+      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-n-200 bg-n-100 shadow-xs">
         <div className="mb-4">
-          <h2 className="text-lg font-black text-neutral-900 dark:text-white flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#8BC34A]" />
+          <h2 className="text-lg font-extrabold text-n-950 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-y-600" />
             Recorrido del producto
           </h2>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p className="text-xs text-n-500 mt-0.5">
             De la finca a la venta, en el periodo seleccionado
           </p>
         </div>
@@ -694,22 +736,22 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
           {productJourney.map((step) => (
             <div
               key={step.step}
-              className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-[#FAF9F5] dark:bg-neutral-800/40 flex flex-col justify-between hover:border-[#8BC34A] transition-colors"
+              className="p-4 rounded-xl border border-n-200 bg-n-50 flex flex-col justify-between hover:border-n-300 transition-colors"
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-n-400">
                   {step.step}
                 </span>
-                <h3 className="text-sm font-black text-neutral-900 dark:text-white mt-1">
+                <h3 className="text-sm font-black text-n-950 mt-1">
                   {step.title}
                 </h3>
-                <p className="text-base font-black text-[#5C3A21] dark:text-[#B0E54D] mt-2 font-mono">
+                <p className="text-base font-black text-[#A46434] mt-2 font-mono">
                   {step.vol}
                 </p>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-neutral-200/80 dark:border-neutral-700/80 text-[10px] text-neutral-500 dark:text-neutral-400 space-y-0.5">
-                <p className="font-semibold">{step.sub1}</p>
+              <div className="mt-3 pt-2 border-t border-n-200 text-[10px] text-n-500 space-y-0.5">
+                <p className="font-semibold text-n-700">{step.sub1}</p>
                 <p>{step.sub2}</p>
               </div>
             </div>
@@ -717,16 +759,14 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 7. ALERTAS Y CONTROL DE DATOS (4 ACORDEONES DESPLEGABLES FIGMA) */}
-      {/* ========================================================================= */}
-      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#181b19] shadow-xs">
+      {/* 7. ALERTAS Y CONTROL DE DATOS (4 ACORDEONES) */}
+      <div className="my-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-n-200 bg-n-100 shadow-xs">
         <div className="mb-4">
-          <h2 className="text-lg font-black text-neutral-900 dark:text-white flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-amber-500" />
+          <h2 className="text-lg font-extrabold text-n-950 flex items-center gap-2">
+            <ShieldAlert className="w-5 h-5 text-w-1" />
             Alertas y control de datos
           </h2>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p className="text-xs text-n-500 mt-0.5">
             Monitoreo en tiempo real de anomalías operativas y calidad fitosanitaria.
           </p>
         </div>
@@ -734,28 +774,30 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
         <div className="space-y-3">
           
           {/* ACORDEÓN 1: CALIDAD · 3 ALERTAS */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+          <div className="rounded-xl border border-n-200 overflow-hidden">
             <button
               onClick={() => toggleAccordion('calidad')}
-              className="w-full p-4 bg-[#FAF9F5] dark:bg-neutral-800/60 flex items-center justify-between text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="w-full p-4 bg-n-50 flex items-center justify-between text-left hover:bg-n-200/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="font-black text-xs sm:text-sm text-neutral-900 dark:text-white">
+                <AlertTriangle className="w-4 h-4 text-w-1 shrink-0" />
+                <span className="font-bold text-xs sm:text-sm text-w-1">
                   Calidad
                 </span>
-                <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                <span className="text-xs text-n-700">
                   Lotes con humedad superior al 8 % en Sierra Verde
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF6E5] text-[#7A4B00] border border-[#F5C26B]">
-                  3 Alertas
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-w-10 text-w-1 border border-w-1/40 flex items-center gap-1">
+                  <AlertTriangle className="w-3 h-3 text-w-1" />
+                  <span>3 Alertas</span>
                 </span>
-                {openAccordions.calidad ? <ChevronUp className="w-4 h-4 text-neutral-400" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
+                {openAccordions.calidad ? <ChevronUp className="w-4 h-4 text-n-400" /> : <ChevronDown className="w-4 h-4 text-n-400" />}
               </div>
             </button>
             {openAccordions.calidad && (
-              <div className="p-4 bg-white dark:bg-[#181b19] text-xs text-neutral-600 dark:text-neutral-300 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
+              <div className="p-4 bg-n-100 text-xs text-n-700 border-t border-n-200 space-y-2">
                 <p>• <strong>Lote #402:</strong> 8,2% humedad en centro de beneficio Sierra Verde. Acción: resecado solar de 16h.</p>
                 <p>• <strong>Lote #409:</strong> 8,1% humedad reportada en tolva comunitaria #3.</p>
                 <p>• <strong>Lote #415:</strong> Presencia de grano mohoso (1,2%) en muestra testigo.</p>
@@ -764,28 +806,30 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
           </div>
 
           {/* ACORDEÓN 2: REPORTE · 2 ALERTAS */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+          <div className="rounded-xl border border-n-200 overflow-hidden">
             <button
               onClick={() => toggleAccordion('reporte')}
-              className="w-full p-4 bg-[#FAF9F5] dark:bg-neutral-800/60 flex items-center justify-between text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="w-full p-4 bg-n-50 flex items-center justify-between text-left hover:bg-n-200/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="font-black text-xs sm:text-sm text-neutral-900 dark:text-white">
+                <AlertTriangle className="w-4 h-4 text-w-1 shrink-0" />
+                <span className="font-bold text-xs sm:text-sm text-w-1">
                   Reporte
                 </span>
-                <span className="text-xs text-neutral-600 dark:text-neutral-400 truncate max-w-xl">
+                <span className="text-xs text-n-700 truncate max-w-xl">
                   Centros de acopio sin reportar desde hace más de 48 horas en Península de San Elías y Archipiélago del Sur
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF6E5] text-[#7A4B00] border border-[#F5C26B]">
-                  2 Alertas
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-w-10 text-w-1 border border-w-1/40 flex items-center gap-1">
+                  <AlertTriangle className="w-3 h-3 text-w-1" />
+                  <span>2 Alertas</span>
                 </span>
-                {openAccordions.reporte ? <ChevronUp className="w-4 h-4 text-neutral-400" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
+                {openAccordions.reporte ? <ChevronUp className="w-4 h-4 text-n-400" /> : <ChevronDown className="w-4 h-4 text-n-400" />}
               </div>
             </button>
             {openAccordions.reporte && (
-              <div className="p-4 bg-white dark:bg-[#181b19] text-xs text-neutral-600 dark:text-neutral-300 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
+              <div className="p-4 bg-n-100 text-xs text-n-700 border-t border-n-200 space-y-2">
                 <p>• <strong>Punto San Elías Norte:</strong> Sin enlace telemétrico desde hace 52 horas por tormenta costera.</p>
                 <p>• <strong>Isla Grande Sur:</strong> Pesajes offline pendientes de subir a la nube central.</p>
               </div>
@@ -793,56 +837,60 @@ export const CacaoDashboard: React.FC<CacaoDashboardProps> = ({
           </div>
 
           {/* ACORDEÓN 3: CONSISTENCIA · 1 ALERTA */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+          <div className="rounded-xl border border-n-200 overflow-hidden">
             <button
               onClick={() => toggleAccordion('consistencia')}
-              className="w-full p-4 bg-[#FAF9F5] dark:bg-neutral-800/60 flex items-center justify-between text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="w-full p-4 bg-n-50 flex items-center justify-between text-left hover:bg-n-200/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="font-black text-xs sm:text-sm text-neutral-900 dark:text-white">
+                <Info className="w-4 h-4 text-i-1 shrink-0" />
+                <span className="font-bold text-xs sm:text-sm text-i-1">
                   Consistencia
                 </span>
-                <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                <span className="text-xs text-n-700">
                   Lote con 4,1 % de diferencia de peso entre la finca y el centro de acopio
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1F5FE] text-[#0277BD] border border-[#81D4FA]">
-                  1 Alerta
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-i-10 text-i-1 border border-i-1/40 flex items-center gap-1">
+                  <Info className="w-3 h-3 text-i-1" />
+                  <span>1 Alerta</span>
                 </span>
-                {openAccordions.consistencia ? <ChevronUp className="w-4 h-4 text-neutral-400" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
+                {openAccordions.consistencia ? <ChevronUp className="w-4 h-4 text-n-400" /> : <ChevronDown className="w-4 h-4 text-n-400" />}
               </div>
             </button>
             {openAccordions.consistencia && (
-              <div className="p-4 bg-white dark:bg-[#181b19] text-xs text-neutral-600 dark:text-neutral-300 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
+              <div className="p-4 bg-n-100 text-xs text-n-700 border-t border-n-200 space-y-2">
                 <p>• <strong>Lote #312 Valle Dorado:</strong> Descuadre de 4,1% (420 kg) entre boleta de salida y recepción en tolva.</p>
               </div>
             )}
           </div>
 
-          {/* ACORDEÓN 4: CERTIFICACION · 1 ALERTA */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+          {/* ACORDEÓN 4: CERTIFICACIÓN · 1 ALERTA */}
+          <div className="rounded-xl border border-n-200 overflow-hidden">
             <button
               onClick={() => toggleAccordion('certificacion')}
-              className="w-full p-4 bg-[#FAF9F5] dark:bg-neutral-800/60 flex items-center justify-between text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="w-full p-4 bg-n-50 flex items-center justify-between text-left hover:bg-n-200/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="font-black text-xs sm:text-sm text-neutral-900 dark:text-white">
+                <Info className="w-4 h-4 text-i-1 shrink-0" />
+                <span className="font-bold text-xs sm:text-sm text-i-1">
                   Certificacion
                 </span>
-                <span className="text-xs text-neutral-600 dark:text-neutral-400">
+                <span className="text-xs text-n-700">
                   Cooperativa Montealto con certificado vencido
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1F5FE] text-[#0277BD] border border-[#81D4FA]">
-                  1 Alerta
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-i-10 text-i-1 border border-i-1/40 flex items-center gap-1">
+                  <Info className="w-3 h-3 text-i-1" />
+                  <span>1 Alerta</span>
                 </span>
-                {openAccordions.certificacion ? <ChevronUp className="w-4 h-4 text-neutral-400" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
+                {openAccordions.certificacion ? <ChevronUp className="w-4 h-4 text-n-400" /> : <ChevronDown className="w-4 h-4 text-n-400" />}
               </div>
             </button>
             {openAccordions.certificacion && (
-              <div className="p-4 bg-white dark:bg-[#181b19] text-xs text-neutral-600 dark:text-neutral-300 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
+              <div className="p-4 bg-n-100 text-xs text-n-700 border-t border-n-200 space-y-2">
                 <p>• <strong>Coop. Montealto:</strong> Certificado de buenas prácticas agrícolas caducado el 15/09/2026. Auditoría de renovación programada.</p>
               </div>
             )}

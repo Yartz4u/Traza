@@ -3,131 +3,205 @@
 @tailwind utilities;
 
 :root {
-  /* Yellow Green (Primary) */
-  --color-y-50: #f6fce9;
-  --color-y-100: #ebf9cf;
-  --color-y-200: #d6f2a4;
-  --color-y-300: #b8e96e;
-  --color-y-400: #9cd941;
-  --color-y-500: #7dbf22;
-  --color-y-600: #609917;
-  --color-y-700: #497415;
-  --color-y-800: #3d5c17;
-  --color-y-900: #344d19;
-  --color-y-950: #182b06;
+  /* Base / Neutral */
+  --n-50: #FAFAFA;
+  --n-100: #F4F4F5;
+  --n-200: #E4E7E4;
+  --n-300: #D4D8D5;
+  --n-400: #A0ABA3;
+  --n-500: #707B73;
+  --n-600: #515C54;
+  --n-700: #3E4740;
+  --n-800: #2C302D;
+  --n-900: #181B19;
+  --n-950: #0D0F0E;
 
-  /* Neutral */
-  --color-n-50: #fafafa;
-  --color-n-100: #f4f4f5;
-  --color-n-200: #e4e7e4;
-  --color-n-300: #d4d8d5;
-  --color-n-400: #a0aba3;
-  --color-n-500: #707b73;
-  --color-n-600: #515c54;
-  --color-n-700: #3e4740;
-  --color-n-800: #2c302d;
-  --color-n-900: #181b19;
-  --color-n-950: #0d0f0e;
+  /* Base / Primary / Yellow Green */
+  --y-50: #F6FCE9;
+  --y-100: #EBF9CF;
+  --y-200: #D6F2A4;
+  --y-300: #B8E96E;
+  --y-400: #9CD941;
+  --y-500: #7DBF22;
+  --y-600: #609917;
+  --y-700: #497415;
+  --y-800: #3D5C17;
+  --y-900: #344D19;
+  --y-950: #182B06;
 
-  /* Rangitoto (Secondary - Forest Moss) */
-  --color-r-50: #f3f7ee;
-  --color-r-100: #e5edda;
-  --color-r-200: #cddeb9;
-  --color-r-300: #adc78f;
-  --color-r-400: #8fb16a;
-  --color-r-500: #71954d;
-  --color-r-600: #57763a;
-  --color-r-700: #445b30;
-  --color-r-800: #394a2a;
-  --color-r-900: #2e3b24;
-  --color-r-950: #172210;
+  /* Base / Secondary / Rangitoto */
+  --r-50: #F3F7EE;
+  --r-100: #E5EDDA;
+  --r-200: #CDDDB9;
+  --r-300: #ADC78F;
+  --r-400: #8FB16A;
+  --r-500: #71954D;
+  --r-600: #57763A;
+  --r-700: #445B30;
+  --r-800: #394A2A;
+  --r-900: #2E3B24;
+  --r-950: #172210;
 
-  /* Gooseberry (Accent) */
-  --color-a-50: #f9faec;
-  --color-a-100: #f2f4d0;
-  --color-a-200: #e7eaa5;
-  --color-a-300: #d3d95d;
-  --color-a-400: #cacf46;
-  --color-a-500: #b6ba2f;
-  --color-a-600: #9a9924;
+  /* Base / Accent / Goseberry */
+  --a-50: #F9FAEC;
+  --a-100: #F2F4D0;
+  --a-200: #E7EAA5;
+  --a-300: #D3D95D;
+  --a-400: #CACF46;
+  --a-500: #B6BA2F;
+  --a-600: #9A9924;
 
-  /* States */
-  --color-s-1: #059669;
-  --color-s-2: #098860;
-  --color-s-10: rgba(9, 136, 96, 0.08);
+  /* Base / States (8% opacity for -10% tokens) */
+  --s-1: #059669;
+  --s-2: #098861;
+  --s-10: rgba(9, 136, 97, 0.08);
 
-  --color-w-1: #ea8c1c;
-  --color-w-2: #da8219;
-  --color-w-10: rgba(218, 130, 25, 0.08);
+  --w-1: #EA8C1C;
+  --w-2: #DA8219;
+  --w-10: rgba(218, 130, 25, 0.08);
 
-  --color-i-1: #2563eb;
-  --color-i-2: #275ac9;
-  --color-i-10: rgba(39, 90, 201, 0.08);
+  --i-1: #2563EB;
+  --i-2: #275ACA;
+  --i-10: rgba(39, 90, 202, 0.08);
 
-  --color-e-1: #dc2626;
-  --color-e-2: #c53030;
-  --color-e-10: rgba(197, 48, 48, 0.08);
+  --e-1: #DC2626;
+  --e-2: #C53030;
+  --e-10: rgba(197, 48, 48, 0.08);
 
-  /* Surface and Border tokens */
-  --bg-surface: var(--color-n-50);
-  --bg-card: #ffffff;
-  --border-color: var(--color-n-200);
-  --text-main: var(--color-n-950);
-  --text-muted: var(--color-n-600);
+  /* Fallback aliases */
+  --color-n-50: var(--n-50);
+  --color-n-100: var(--n-100);
+  --color-n-200: var(--n-200);
+  --color-n-300: var(--n-300);
+  --color-n-400: var(--n-400);
+  --color-n-500: var(--n-500);
+  --color-n-600: var(--n-600);
+  --color-n-700: var(--n-700);
+  --color-n-800: var(--n-800);
+  --color-n-900: var(--n-900);
+  --color-n-950: var(--n-950);
+
+  --color-y-50: var(--y-50);
+  --color-y-100: var(--y-100);
+  --color-y-200: var(--y-200);
+  --color-y-300: var(--y-300);
+  --color-y-400: var(--y-400);
+  --color-y-500: var(--y-500);
+  --color-y-600: var(--y-600);
+  --color-y-700: var(--y-700);
+  --color-y-800: var(--y-800);
+  --color-y-900: var(--y-900);
+  --color-y-950: var(--y-950);
+
+  --color-r-50: var(--r-50);
+  --color-r-100: var(--r-100);
+  --color-r-200: var(--r-200);
+  --color-r-300: var(--r-300);
+  --color-r-400: var(--r-400);
+  --color-r-500: var(--r-500);
+  --color-r-600: var(--r-600);
+  --color-r-700: var(--r-700);
+  --color-r-800: var(--r-800);
+  --color-r-900: var(--r-900);
+  --color-r-950: var(--r-950);
+
+  --color-a-50: var(--a-50);
+  --color-a-100: var(--a-100);
+  --color-a-200: var(--a-200);
+  --color-a-300: var(--a-300);
+  --color-a-400: var(--a-400);
+  --color-a-500: var(--a-500);
+  --color-a-600: var(--a-600);
+
+  --color-s-1: var(--s-1);
+  --color-s-2: var(--s-2);
+  --color-s-10: var(--s-10);
+
+  --color-w-1: var(--w-1);
+  --color-w-2: var(--w-2);
+  --color-w-10: var(--w-10);
+
+  --color-i-1: var(--i-1);
+  --color-i-2: var(--i-2);
+  --color-i-10: var(--i-10);
+
+  --color-e-1: var(--e-1);
+  --color-e-2: var(--e-2);
+  --color-e-10: var(--e-10);
 }
 
 .dark {
-  /* Inverted in dark mode according to Figma */
-  --color-y-50: #182b06;
-  --color-y-100: #344d19;
-  --color-y-200: #3d5c17;
-  --color-y-300: #497415;
-  --color-y-400: #609917;
-  --color-y-500: #7dbf22;
-  --color-y-600: #9cd941;
-  --color-y-700: #b8e96e;
-  --color-y-800: #d6f2a4;
-  --color-y-900: #ebf9cf;
-  --color-y-950: #f6fce9;
+  /* Base / Neutral */
+  --n-50: #0D0F0E;
+  --n-100: #181B19;
+  --n-200: #2C302D;
+  --n-300: #3E4740;
+  --n-400: #515C54;
+  --n-500: #707B73;
+  --n-600: #A0ABA3;
+  --n-700: #D4D8D5;
+  --n-800: #E4E7E4;
+  --n-900: #F4F4F5;
+  --n-950: #FAFAFA;
 
-  --color-n-50: #0d0f0e;
-  --color-n-100: #181b19;
-  --color-n-200: #2c302d;
-  --color-n-300: #3e4740;
-  --color-n-400: #515c54;
-  --color-n-500: #707b73;
-  --color-n-600: #a0aba3;
-  --color-n-700: #d4d8d5;
-  --color-n-800: #e4e7e4;
-  --color-n-900: #f4f4f5;
-  --color-n-950: #fafafa;
+  /* Base / Primary / Yellow Green */
+  --y-50: #182B06;
+  --y-100: #344D19;
+  --y-200: #3D5C17;
+  --y-300: #497415;
+  --y-400: #609917;
+  --y-500: #7DBF22;
+  --y-600: #9CD941;
+  --y-700: #B8E96E;
+  --y-800: #D6F2A4;
+  --y-900: #EBF9CF;
+  --y-950: #F6FCE9;
 
-  --color-r-50: #172210;
-  --color-r-100: #2e3b24;
-  --color-r-200: #394a2a;
-  --color-r-300: #445b30;
-  --color-r-400: #57763a;
-  --color-r-500: #71954d;
-  --color-r-600: #8fb16a;
-  --color-r-700: #adc78f;
-  --color-r-800: #cddeb9;
-  --color-r-900: #e5edda;
-  --color-r-950: #f3f7ee;
+  /* Base / Secondary / Rangitoto */
+  --r-50: #172210;
+  --r-100: #2E3B24;
+  --r-200: #394A2A;
+  --r-300: #445B30;
+  --r-400: #57763A;
+  --r-500: #71954D;
+  --r-600: #8FB16A;
+  --r-700: #ADC78F;
+  --r-800: #CDDDB9;
+  --r-900: #E5EDDA;
+  --r-950: #F3F7EE;
 
-  --color-a-50: #9a9924;
-  --color-a-100: #b6ba2f;
-  --color-a-200: #cacf46;
-  --color-a-300: #d3d95d;
-  --color-a-400: #e7eaa5;
-  --color-a-500: #f2f4d0;
-  --color-a-600: #f9faec;
+  /* Base / Accent / Goseberry */
+  --a-50: #9A9924;
+  --a-100: #B6BA2F;
+  --a-200: #CACF46;
+  --a-300: #D3D95D;
+  --a-400: #E7EAA5;
+  --a-500: #F2F4D0;
+  --a-600: #F9FAEC;
 
-  /* Surface and Border tokens */
-  --bg-surface: #0c0e0d;
-  --bg-card: #181b19;
-  --border-color: #2c302d;
-  --text-main: #fafafa;
-  --text-muted: #a0aba3;
+  /* Base / States (identical in dark per Figma specification) */
+  --s-1: #059669;
+  --s-2: #098861;
+  --s-10: rgba(9, 136, 97, 0.08);
+
+  --w-1: #EA8C1C;
+  --w-2: #DA8219;
+  --w-10: rgba(218, 130, 25, 0.08);
+
+  --i-1: #2563EB;
+  --i-2: #275ACA;
+  --i-10: rgba(39, 90, 202, 0.08);
+
+  --e-1: #DC2626;
+  --e-2: #C53030;
+  --e-10: rgba(197, 48, 48, 0.08);
+}
+
+body {
+  background-color: var(--n-50);
+  color: var(--n-950);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
 }
 
 /* Custom Scrollbar */
@@ -139,9 +213,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-n-400);
+  background: var(--n-400);
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: var(--color-n-600);
+  background: var(--n-300);
 }
