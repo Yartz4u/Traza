@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* PERFIL DE USUARIO: CÍRCULO VERDE LIMA SIN BORDE AZUL, SIN ÍCONOS DE ESCUDO */}
             <div className="hidden sm:flex items-center gap-2.5 pl-2 border-l border-n-200">
               <div 
-                className="w-9 h-9 rounded-full bg-y-400 text-n-950 flex items-center justify-center font-black text-xs shrink-0 shadow-xs"
+                className="w-9 h-9 rounded-full bg-[#7DBF22] text-[#182B06] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs"
                 title={`${currentUser.name} (${currentUser.role})`}
               >
                 {currentUser.avatar}
@@ -188,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* USER PROFILE INFO MOBILE */}
               <div className="flex items-center gap-3 my-5 p-3 rounded-xl bg-n-50 border border-n-200">
-                <div className="w-10 h-10 rounded-full bg-y-400 text-n-950 flex items-center justify-center font-black text-sm shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#7DBF22] text-[#182B06] flex items-center justify-center font-bold text-sm shrink-0">
                   {currentUser.avatar}
                 </div>
                 <div>

@@ -390,7 +390,7 @@ export const ReportGeneration: React.FC<ReportGenerationProps> = ({
                   onClick={() => setUnit('t')}
                   className={`py-2 text-xs font-bold rounded-lg transition-all ${
                     unit === 't'
-                      ? 'bg-n-200 text-n-950 shadow-xs'
+                      ? 'bg-n-950 text-n-50 shadow-xs'
                       : 'text-n-500 hover:text-n-900'
                   }`}
                 >
@@ -401,7 +401,7 @@ export const ReportGeneration: React.FC<ReportGenerationProps> = ({
                   onClick={() => setUnit('qq')}
                   className={`py-2 text-xs font-bold rounded-lg transition-all ${
                     unit === 'qq'
-                      ? 'bg-n-200 text-n-950 shadow-xs'
+                      ? 'bg-n-950 text-n-50 shadow-xs'
                       : 'text-n-500 hover:text-n-900'
                   }`}
                 >
@@ -477,7 +477,7 @@ export const ReportGeneration: React.FC<ReportGenerationProps> = ({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-xl bg-y-400 hover:bg-y-500 active:bg-y-600 text-n-950 font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#7DBF22] hover:bg-[#6FA81E] active:bg-[#609917] text-[#182B06] font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Generar reporte</span>
@@ -539,7 +539,7 @@ export const ReportGeneration: React.FC<ReportGenerationProps> = ({
                             <div>
                               <span 
                                 onClick={() => item.status === 'completed' && handleDownload(item.filename)}
-                                className={`font-mono font-semibold block leading-tight text-xs ${
+                                className={`font-sans font-semibold block leading-tight text-xs ${
                                   item.status === 'completed' 
                                     ? 'text-n-950 hover:underline cursor-pointer' 
                                     : isError
@@ -684,7 +684,7 @@ export const ReportGeneration: React.FC<ReportGenerationProps> = ({
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              <span className="text-[11px] font-mono text-n-400">Mostrando {reports.length} de 28 reportes</span>
+              <span className="text-[11px] tabular-nums text-n-400">Mostrando {reports.length} de 28 reportes</span>
               <button 
                 onClick={() => setToast({ message: 'Historial completo sincronizado.', type: 'info' })}
                 className="text-[11px] font-bold text-n-950 hover:underline"

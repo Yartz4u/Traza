@@ -6,11 +6,9 @@ import {
   Sun, 
   Moon,
   Mail,
-  Lock,
   Phone,
   CheckCircle2,
   Sparkles,
-  ArrowRight
 } from 'lucide-react';
 import { User } from '../types';
 
@@ -181,9 +179,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       {/* TOP BAR / THEME TOGGLE */}
       <header className="w-full px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold text-n-400 uppercase tracking-wider">
-            Plataforma Enterprise Agrotelia
-          </span>
+          <div />
         </div>
 
         {/* SELECTOR MODO CLARO / OSCURO (SOLO ÍCONOS) */}
@@ -218,10 +214,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
       {/* CUERPO PRINCIPAL DIVIDIDO EN 2 COLUMNAS */}
       <div className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-16 py-4 flex items-center justify-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
           
           {/* COLUMNA IZQUIERDA: FOTOGRAFÍA REAL DE ALTA RESOLUCIÓN */}
-          <div className="hidden lg:flex lg:col-span-6 justify-center items-center">
+          <div className="hidden lg:flex lg:col-span-6 justify-center items-center lg:border-r border-n-200 lg:pr-12">
             <div className="relative w-full max-w-[580px] aspect-square rounded-[80px] xl:rounded-[96px] overflow-hidden shadow-2xl border border-n-200 bg-n-100">
               <img
                 src={isRecovery ? "/Recovery.jpeg" : "/Login-hero.png"}
@@ -290,7 +286,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <p className="text-xs text-n-500 font-medium">
                       Tiempo restante para el desbloqueo automático
                     </p>
-                    <p className="text-3xl sm:text-4xl font-mono font-black text-y-600 tracking-wider my-2">
+                    <p className="text-3xl sm:text-4xl tabular-nums font-black text-y-600 tracking-wider my-2">
                       {formatTime(lockoutSecondsLeft)}
                     </p>
                     <p className="text-[11px] text-n-500">
@@ -309,7 +305,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <div className="space-y-1 pt-1">
                       <div className="flex items-center gap-2 text-n-900 font-medium">
                         <Mail className="w-3.5 h-3.5 text-n-400" />
-                        <span className="font-mono text-xs">soporte@traza.co</span>
+                        <span className="font-medium text-xs">soporte@traza.co</span>
                       </div>
                       <div className="flex items-center gap-2 text-n-900 font-medium">
                         <Phone className="w-3.5 h-3.5 text-n-400" />
@@ -454,17 +450,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <label className="block text-xs font-bold text-n-700">
                       Correo corporativo:
                     </label>
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-n-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        placeholder="nombre@empresa.com"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-n-200 bg-n-50 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 font-medium"
-                      />
-                    </div>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      placeholder="nombre@empresa.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-n-200 bg-n-50 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 font-medium"
+                    />
                   </div>
 
                   {/* CAMPO CONTRASEÑA */}
@@ -473,14 +466,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       Contraseña
                     </label>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-n-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         required
                         value={password}
                         onChange={e => setPassword(e.target.value)}
                         placeholder="••••••••••"
-                        className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-n-200 bg-n-50 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 font-mono"
+                        className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-n-200 bg-n-50 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 font-sans tracking-widest"
                       />
                       <button
                         type="button"
@@ -497,10 +489,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-3.5 px-4 rounded-xl bg-y-400 hover:bg-y-500 active:bg-y-600 text-n-950 font-bold text-sm shadow-xs transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 px-4 rounded-xl bg-[#7DBF22] hover:bg-[#6FA81E] active:bg-[#609917] text-[#182B06] font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center cursor-pointer"
                     >
                       <span>Iniciar sesión</span>
-                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
 

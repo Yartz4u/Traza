@@ -226,7 +226,7 @@ export function App() {
                 <h4 className="text-xs font-black text-n-950">
                   Reporte en segundo plano listo
                 </h4>
-                <p className="text-xs font-mono text-n-700 mt-0.5 truncate max-w-[240px]">
+                <p className="text-xs text-n-700 mt-0.5 truncate max-w-[240px]">
                   {globalToast.filename}
                 </p>
                 <div className="flex items-center gap-2 mt-2">
@@ -329,7 +329,7 @@ export function App() {
           onClick={() => setCurrentScreen('login')}
           className={`px-2.5 py-1.5 rounded-xl transition-all cursor-pointer ${
             currentScreen === 'login'
-              ? 'bg-y-400 text-n-950 font-black shadow-xs'
+              ? 'bg-[#7DBF22] text-[#182B06] font-bold shadow-xs'
               : 'hover:bg-n-200 text-n-600'
           }`}
           title="Ver Pantalla 1 · Inicio de sesión"
@@ -341,7 +341,7 @@ export function App() {
           onClick={() => setCurrentScreen('antesala')}
           className={`px-2.5 py-1.5 rounded-xl transition-all cursor-pointer ${
             currentScreen === 'antesala'
-              ? 'bg-y-400 text-n-950 font-black shadow-xs'
+              ? 'bg-[#7DBF22] text-[#182B06] font-bold shadow-xs'
               : 'hover:bg-n-200 text-n-600'
           }`}
           title="Ver Pantalla 2 · Antesala Cadenas"
@@ -353,7 +353,7 @@ export function App() {
           onClick={() => setCurrentScreen('cacao')}
           className={`px-2.5 py-1.5 rounded-xl transition-all cursor-pointer ${
             currentScreen === 'cacao'
-              ? 'bg-y-400 text-n-950 font-black shadow-xs'
+              ? 'bg-[#7DBF22] text-[#182B06] font-bold shadow-xs'
               : 'hover:bg-n-200 text-n-600'
           }`}
           title="Ver Pantalla 3 · Resumen Cacao"
@@ -365,7 +365,7 @@ export function App() {
           onClick={() => setCurrentScreen('reportes')}
           className={`px-2.5 py-1.5 rounded-xl transition-all cursor-pointer ${
             currentScreen === 'reportes'
-              ? 'bg-y-400 text-n-950 font-black shadow-xs'
+              ? 'bg-[#7DBF22] text-[#182B06] font-bold shadow-xs'
               : 'hover:bg-n-200 text-n-600'
           }`}
           title="Ver Pantalla 4 · Generación de Reportes"

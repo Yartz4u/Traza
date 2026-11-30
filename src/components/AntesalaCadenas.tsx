@@ -24,7 +24,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPeriod, setSelectedPeriod] = useState('Mes');
 
-  // 6 chains from Figma
+  // 6 cadenas del sistema TRAZA
   const chains = [
     {
       id: 'cacao',
@@ -136,10 +136,10 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
   );
 
   return (
-    <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 bg-n-50 text-n-950 transition-colors">
+    <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 bg-n-50 text-n-950 font-sans transition-colors">
       
-      {/* 3. BARRA DE FILTRO Y BÚSQUEDA (DENTRO DE UNA SOLA TARJETA CONTENEDORA REDONDEADA) */}
-      <div className="bg-n-100 border border-n-200 rounded-2xl sm:rounded-full p-2 sm:px-4 sm:py-2.5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+      {/* 2. BARRA DE FILTRO Y BÚSQUEDA (BORDER-RADIUS COHERENTE: rounded-2xl, NO rounded-full EXCESIVO) */}
+      <div className="bg-n-100 border border-n-200 rounded-2xl p-3 sm:px-5 sm:py-3 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 mb-8">
         
         {/* IZQUIERDA: INPUT EN FORMATO PILL AMPLIO */}
         <div className="relative flex-1 max-w-md">
@@ -166,7 +166,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                   onClick={() => setSelectedPeriod(p)}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-[#1F2922] text-white shadow-xs'
+                      ? 'bg-n-950 text-n-50 shadow-xs'
                       : 'text-n-500 hover:text-n-900'
                   }`}
                 >
@@ -176,7 +176,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
             })}
           </div>
 
-          <button className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#1F2922] dark:border-n-300 bg-transparent text-n-950 text-xs font-bold transition-colors hover:bg-n-200/40 cursor-pointer">
+          <button className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#1F2922] dark:border-n-300 bg-transparent text-n-950 text-xs font-bold transition-colors hover:bg-n-200/50 cursor-pointer">
             <Calendar className="w-3.5 h-3.5 text-n-600" />
             <span className="hidden sm:inline">Rango personalizado</span>
           </button>
@@ -184,11 +184,11 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
 
       </div>
 
-      {/* DEBAJO DE LA BARRA: PÍLDORA DE ESTADO + TÍTULO Y SUBTÍTULO EN RECUADRO SUAVE */}
-      <div className="mb-6 p-5 sm:p-6 rounded-2xl bg-n-100/70 border border-n-200 shadow-xs">
+      {/* 2. TÍTULO SUELTO SOBRE EL FONDO (SIN CAJA/BORDE GIGANTE) + SUBTÍTULO EN PÍLDORA GRIS SUAVE */}
+      <div className="mb-8 space-y-2.5">
         
         {/* PÍLDORA DE CONTEO */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-n-50 border border-n-200 text-xs font-bold text-n-700 mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-n-100 border border-n-200 text-xs font-semibold text-n-700 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-s-1 animate-pulse" />
           <span>2 de 6 cadenas en operación</span>
           <span className="text-n-400">·</span>
@@ -197,15 +197,21 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
           <span>3 en fase preliminar</span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-n-950 tracking-tight">
+        {/* TÍTULO SUELTO CON TIPOGRAFÍA INTER Y COLOR GRIS CARBÓN OSCURO */}
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#2E3830] dark:text-n-950 tracking-tight">
           Cadenas Productivas
         </h1>
-        <p className="text-xs sm:text-sm text-n-500 mt-1 max-w-2xl font-medium">
-          Supervisa el rendimiento, los volúmenes de acopio y el estado operativo de cada cadena en tiempo real.
-        </p>
+
+        {/* SUBTÍTULO EN PÍLDORA/RECUADRO GRIS SUAVE */}
+        <div>
+          <div className="inline-block px-3.5 py-1.5 rounded-xl bg-n-100 border border-n-200 text-xs sm:text-sm text-n-600 font-normal">
+            Supervisa el rendimiento, los volúmenes de acopio y el estado operativo de cada cadena en tiempo real.
+          </div>
+        </div>
+
       </div>
 
-      {/* GRID DE LAS 6 CADENAS */}
+      {/* GRID DE LAS 6 CADENAS (CON SOMBRA SUAVE shadow-sm VISIBLE DESDE EL INICIO) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredChains.map(chain => {
           const isCacao = chain.id === 'cacao';
@@ -213,19 +219,19 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
           const isArroz = chain.id === 'arroz';
 
           // =========================================================================
-          // 4. TARJETAS ACTIVAS (CACAO, CAFÉ, ARROZ)
+          // TARJETAS ACTIVAS (CACAO, CAFÉ, ARROZ)
           // =========================================================================
           if (chain.clickable) {
             return (
               <div
                 key={chain.id}
-                className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-xs hover:border-n-300"
+                className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <div>
                   
                   {/* CABECERA: NOMBRE → BADGE DE ESTADO DEBAJO → DESCRIPCIÓN CORTA */}
                   <div>
-                    <h2 className="text-xl font-bold text-[#1F2922] dark:text-n-950 tracking-tight">
+                    <h2 className="text-xl font-bold text-[#2E3830] dark:text-n-950 tracking-tight">
                       {chain.name}
                     </h2>
 
@@ -244,7 +250,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-xs text-n-500 mt-0.5">
+                    <p className="text-xs text-n-500 mt-0.5 font-normal">
                       {chain.category}
                     </p>
                   </div>
@@ -256,12 +262,12 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                   <div className="grid grid-cols-2 gap-2.5">
                     
                     {/* 1. PRODUCCIÓN */}
-                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between shadow-xs">
                       <p className="text-[11px] text-n-500 font-medium">
                         Producción
                       </p>
-                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
-                        {chain.production} <span className="text-xs font-normal text-n-400">{chain.productionUnit}</span>
+                      <p className="text-base sm:text-lg font-bold text-[#2E3830] dark:text-n-950 mt-1 tabular-nums">
+                        {chain.production} <span className="text-xs font-normal text-n-500">{chain.productionUnit}</span>
                       </p>
                       <div className="mt-1">
                         <span className={`inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-full border ${
@@ -284,40 +290,40 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                     </div>
 
                     {/* 2. ACOPIADO */}
-                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between shadow-xs">
                       <p className="text-[11px] text-n-500 font-medium">
                         Acopiado
                       </p>
-                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
-                        {chain.collected} <span className="text-xs font-normal text-n-400">{chain.collectedUnit}</span>
+                      <p className="text-base sm:text-lg font-bold text-[#2E3830] dark:text-n-950 mt-1 tabular-nums">
+                        {chain.collected} <span className="text-xs font-normal text-n-500">{chain.collectedUnit}</span>
                       </p>
-                      <p className="text-[10px] text-n-400 mt-1">
+                      <p className="text-[10px] text-n-500 mt-1">
                         {chain.collectedMeta}
                       </p>
                     </div>
 
                     {/* 3. PRODUCTORES ACTIVOS */}
-                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between shadow-xs">
                       <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
                         <Users className="w-3 h-3 text-n-400" />
                         <span>Productores activos</span>
                       </p>
-                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
+                      <p className="text-base sm:text-lg font-bold text-[#2E3830] dark:text-n-950 mt-1 tabular-nums">
                         {chain.producers}
                       </p>
-                      <p className="text-[10px] text-n-400 mt-1">
+                      <p className="text-[10px] text-n-500 mt-1">
                         {chain.producersSub}
                       </p>
                     </div>
 
                     {/* 4. ALERTAS ABIERTAS */}
-                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between shadow-xs">
                       <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
                         <ShieldAlert className="w-3 h-3 text-w-1" />
                         <span>Alertas abiertas</span>
                       </p>
                       <div className="flex items-center gap-1.5 mt-1">
-                        <span className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950">
+                        <span className="text-base sm:text-lg font-bold text-[#2E3830] dark:text-n-950 tabular-nums">
                           {chain.alerts}
                         </span>
                         <span className={`inline-flex items-center gap-0.5 text-[10px] px-1.5 py-0.2 rounded-full font-bold border ${
@@ -329,7 +335,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                           <span>{chain.alertsTag}</span>
                         </span>
                       </div>
-                      <p className="text-[10px] text-n-400 mt-1">
+                      <p className="text-[10px] text-n-500 mt-1">
                         {chain.alertsSub}
                       </p>
                     </div>
@@ -340,7 +346,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                   <hr className="my-3.5 border-n-200" />
 
                   {/* PIE: ACTUALIZADO HACE X A LA IZQ Y METADATO A LA DER */}
-                  <div className="flex items-center justify-between text-[11px] text-n-400 pt-0.5">
+                  <div className="flex items-center justify-between text-[11px] text-n-500 pt-0.5">
                     <span>{chain.updated}</span>
                     <span className={`font-bold px-2 py-0.5 rounded-full border text-[10px] ${
                       isCacao 
@@ -360,9 +366,9 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                   {isArroz ? (
                     <button
                       onClick={() => alert("Visualizando implementación de Arroz (5 de 8 zonas)")}
-                      className="w-full py-2.5 px-4 rounded-xl border border-y-600 hover:bg-y-50/15 text-y-600 font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl border border-[#7DBF22] hover:bg-y-50/10 text-n-950 font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Layers className="w-3.5 h-3.5 text-y-600" />
+                      <Layers className="w-3.5 h-3.5 text-[#7DBF22]" />
                       <span>{chain.btnText}</span>
                     </button>
                   ) : (
@@ -374,10 +380,10 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                           alert(`Visualizando módulo de ${chain.name}`);
                         }
                       }}
-                      className="w-full py-2.5 px-4 rounded-xl bg-y-400 hover:bg-y-500 active:bg-y-600 text-[#1F2922] font-black text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#7DBF22] hover:bg-[#6FA81E] active:bg-[#609917] text-[#182B06] font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>{chain.btnText}</span>
-                      <span className="font-mono text-sm leading-none">›</span>
+                      <span className="text-sm leading-none">›</span>
                     </button>
                   )}
                 </div>
@@ -387,12 +393,12 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
           }
 
           // =========================================================================
-          // 5. TARJETAS DESACTIVADAS (MAÍZ, CAÑA DE AZÚCAR, PALMA ACEITERA)
+          // TARJETAS DESACTIVADAS (MAÍZ, CAÑA DE AZÚCAR, PALMA ACEITERA)
           // =========================================================================
           return (
             <div
               key={chain.id}
-              className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-xs"
+              className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-sm hover:shadow-md"
             >
               <div>
                 {/* CABECERA: NOMBRE → PILL PRÓXIMAMENTE → DESCRIPCIÓN */}
@@ -417,7 +423,7 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
                 <hr className="my-3.5 border-n-200" />
 
                 {/* RECUADRO CENTRAL CON BORDE FINO */}
-                <div className="p-5 rounded-xl border border-n-200 bg-n-50/60 text-center my-3">
+                <div className="p-5 rounded-xl border border-n-200 bg-n-50/60 text-center my-3 shadow-xs">
                   <div className="w-10 h-10 rounded-full bg-n-200/50 text-n-400 flex items-center justify-center mx-auto mb-2">
                     <Lock className="w-4 h-4" />
                   </div>
