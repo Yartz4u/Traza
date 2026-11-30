@@ -123,7 +123,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
     const normalizedEmail = email.trim().toLowerCase();
     
-    // Valid credentials: gerencia@traza.co (traza2026), laura.mendez@agrotelia.com, etc.
+    // Valid credentials
     const matchedUser = PRESET_USERS.find(u => u.email.toLowerCase() === normalizedEmail);
     const isValidPassword = password === 'traza2026' || password === 'agrotelia2026' || (matchedUser && password.length >= 4);
 
@@ -173,6 +173,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     setPassword('traza2026');
   };
 
+  const isRecovery = viewState === 'recovery_input' || viewState === 'recovery_sent';
+
   return (
     <div className="min-h-screen w-full bg-n-50 text-n-950 flex flex-col justify-between transition-colors duration-200">
       
@@ -184,32 +186,32 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </span>
         </div>
 
-        {/* SELECTOR MODO CLARO / OSCURO */}
-        <div className="flex items-center bg-n-100 p-1 rounded-full border border-n-200 shadow-xs">
+        {/* SELECTOR MODO CLARO / OSCURO (SOLO ÍCONOS) */}
+        <div className="flex items-center bg-n-50 p-1 rounded-full border border-n-200 shadow-xs">
           <button
             onClick={() => isDark && toggleTheme()}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all ${
+            className={`p-1.5 rounded-full transition-all ${
               !isDark
-                ? 'bg-n-50 text-n-950 shadow-xs'
-                : 'text-n-500 hover:text-n-800'
+                ? 'bg-n-100 text-amber-500 shadow-xs'
+                : 'text-n-400 hover:text-n-600'
             }`}
             title="Modo Claro"
+            aria-label="Modo Claro"
           >
-            <Sun className="w-3.5 h-3.5 text-amber-500" />
-            <span className="hidden sm:inline">Claro</span>
+            <Sun className="w-3.5 h-3.5" />
           </button>
 
           <button
             onClick={() => !isDark && toggleTheme()}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all ${
+            className={`p-1.5 rounded-full transition-all ${
               isDark
-                ? 'bg-n-200 text-n-950 shadow-xs'
-                : 'text-n-500 hover:text-n-800'
+                ? 'bg-n-200 text-y-600 shadow-xs'
+                : 'text-n-400 hover:text-n-600'
             }`}
             title="Modo Oscuro"
+            aria-label="Modo Oscuro"
           >
-            <Moon className="w-3.5 h-3.5 text-y-600" />
-            <span className="hidden sm:inline">Oscuro</span>
+            <Moon className="w-3.5 h-3.5" />
           </button>
         </div>
       </header>
@@ -218,21 +220,24 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <div className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-16 py-4 flex items-center justify-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           
-          {/* COLUMNA IZQUIERDA: FOTO DEL TRACTOR CON ESQUINAS CURVAS */}
+          {/* COLUMNA IZQUIERDA: FOTOGRAFÍA REAL DE ALTA RESOLUCIÓN */}
           <div className="hidden lg:flex lg:col-span-6 justify-center items-center">
             <div className="relative w-full max-w-[580px] aspect-square rounded-[80px] xl:rounded-[96px] overflow-hidden shadow-2xl border border-n-200 bg-n-100">
               <img
-                src="/tractor_field_sunset.png"
-                alt="Operación agrícola al atardecer"
-                className="w-full h-full object-cover object-center"
+                src={isRecovery ? "/Recovery.jpeg" : "/Login-hero.png"}
+                alt={isRecovery ? "Recuperación de credenciales" : "Operación agrícola de precisión"}
+                className="w-full h-full object-cover object-center transition-all duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-n-950/60 via-transparent to-transparent pointer-events-none" />
+              {/* DEGRADADO OSCURO SUTIL ÚNICAMENTE EN LA PARTE INFERIOR PARA MÁXIMA LEGIBILIDAD */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
               <div className="absolute bottom-8 left-8 right-8 text-white">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-md uppercase tracking-wider text-white">
-                  Trazabilidad Segura
+                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-md uppercase tracking-wider text-white inline-block">
+                  {isRecovery ? "Seguridad Corporativa" : "Trazabilidad Segura"}
                 </span>
-                <p className="text-sm font-semibold mt-2 drop-shadow-sm text-neutral-100">
-                  Monitoreo de cosechas, acopio y exportación con cumplimiento de normativas internacionales.
+                <p className="text-sm font-semibold mt-2 drop-shadow-sm text-neutral-100 leading-relaxed">
+                  {isRecovery 
+                    ? "Restablece tus credenciales mediante el protocolo corporativo de seguridad de Agrotelia."
+                    : "Monitoreo de cosechas, acopio y exportación con cumplimiento de normativas internacionales."}
                 </p>
               </div>
             </div>
@@ -367,14 +372,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <div className="pt-2 space-y-2">
                     <button
                       type="submit"
-                      className="w-full py-3 px-4 rounded-xl bg-y-400 hover:bg-y-500 text-n-950 font-bold text-sm shadow-xs transition-all"
+                      className="w-full py-3 px-4 rounded-xl bg-y-400 hover:bg-y-500 text-n-950 font-bold text-sm shadow-xs transition-all cursor-pointer"
                     >
                       Enviar enlace
                     </button>
                     <button
                       type="button"
                       onClick={() => setViewState('login')}
-                      className="w-full py-2.5 px-4 rounded-xl text-n-500 hover:text-n-950 text-xs font-bold transition-colors"
+                      className="w-full py-2.5 px-4 rounded-xl text-n-500 hover:text-n-950 text-xs font-bold transition-colors cursor-pointer"
                     >
                       Volver al inicio
                     </button>
@@ -417,7 +422,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setViewState('login')}
-                      className="w-full py-3 px-4 rounded-xl bg-y-400 text-n-950 font-bold text-xs shadow-xs transition-all hover:bg-y-500"
+                      className="w-full py-3 px-4 rounded-xl bg-y-400 text-n-950 font-bold text-xs shadow-xs transition-all hover:bg-y-500 cursor-pointer"
                     >
                       Volver al inicio
                     </button>
@@ -507,7 +512,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         setRecoveryEmail(email);
                         setViewState('recovery_input');
                       }}
-                      className="text-xs font-bold text-n-500 hover:text-n-950 transition-colors"
+                      className="text-xs font-bold text-n-500 hover:text-n-950 transition-colors cursor-pointer"
                     >
                       ¿Olvidaste tu contraseña?
                     </button>
@@ -526,7 +531,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <button
                     type="button"
                     onClick={handleSimulateLockout}
-                    className="text-[10px] font-bold text-e-1 hover:underline"
+                    className="text-[10px] font-bold text-e-1 hover:underline cursor-pointer"
                     title="Simula 5 intentos fallidos consecutivos para ver el bloqueo"
                   >
                     Simular 5 fallos
@@ -539,7 +544,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       key={u.id}
                       type="button"
                       onClick={() => handleQuickSelect(u)}
-                      className="text-left p-2 rounded-xl border border-n-200 bg-n-50/70 hover:border-y-600 transition-all text-[11px]"
+                      className="text-left p-2 rounded-xl border border-n-200 bg-n-50/70 hover:border-y-600 transition-all text-[11px] cursor-pointer"
                     >
                       <p className="font-bold text-n-900 truncate">{u.name}</p>
                       <p className="text-[10px] text-n-400 truncate">{u.email}</p>

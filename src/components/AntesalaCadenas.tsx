@@ -7,7 +7,8 @@ import {
   Users,
   ShieldAlert,
   Calendar,
-  Layers
+  Layers,
+  AlertTriangle
 } from 'lucide-react';
 import { User } from '../types';
 
@@ -137,54 +138,58 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
   return (
     <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 bg-n-50 text-n-950 transition-colors">
       
-      {/* TOOLBAR SUPERIOR: BUSCAR CADENA + SELECTOR DE PERÍODO */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-n-200">
+      {/* 3. BARRA DE FILTRO Y BÚSQUEDA (DENTRO DE UNA SOLA TARJETA CONTENEDORA REDONDEADA) */}
+      <div className="bg-n-100 border border-n-200 rounded-2xl sm:rounded-full p-2 sm:px-4 sm:py-2.5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
         
-        {/* BUSCADOR */}
-        <div className="relative w-full sm:max-w-xs">
-          <Search className="w-4 h-4 text-n-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        {/* IZQUIERDA: INPUT EN FORMATO PILL AMPLIO */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-n-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="Buscar cadena..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-n-100 border border-n-200 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 transition-colors"
+            className="w-full pl-11 pr-4 py-2 rounded-full bg-n-50 border border-n-200 text-xs sm:text-sm text-n-950 placeholder:text-n-400 focus:outline-none focus:ring-1 focus:ring-y-600 focus:border-y-600 transition-colors"
           />
         </div>
 
-        {/* SELECTOR DE PERÍODO */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div className="flex items-center bg-n-100 p-1 rounded-xl border border-n-200">
-            <span className="text-[11px] font-bold text-n-500 px-2 hidden sm:inline">Período:</span>
-            {['Día', 'Semana', 'Mes', 'Trimestre', 'Año'].map(p => (
-              <button
-                key={p}
-                onClick={() => setSelectedPeriod(p)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                  selectedPeriod === p
-                    ? 'bg-n-50 text-n-950 border border-n-200 shadow-xs'
-                    : 'text-n-500 hover:text-n-800'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
+        {/* DERECHA: ETIQUETA 'Período:' + BOTONES + 'Rango personalizado' OUTLINE 2 */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+          <span className="text-xs font-bold text-n-500 hidden sm:inline">Período:</span>
+          
+          <div className="flex items-center bg-n-50 p-1 rounded-full border border-n-200">
+            {['Día', 'Semana', 'Mes', 'Trimestre', 'Año'].map(p => {
+              const isActive = selectedPeriod === p;
+              return (
+                <button
+                  key={p}
+                  onClick={() => setSelectedPeriod(p)}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                    isActive
+                      ? 'bg-[#1F2922] text-white shadow-xs'
+                      : 'text-n-500 hover:text-n-900'
+                  }`}
+                >
+                  {p}
+                </button>
+              );
+            })}
           </div>
 
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-n-200 bg-n-100 hover:bg-n-200/50 text-n-950 text-xs font-bold transition-colors">
-            <Calendar className="w-3.5 h-3.5 text-n-500" />
+          <button className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#1F2922] dark:border-n-300 bg-transparent text-n-950 text-xs font-bold transition-colors hover:bg-n-200/40 cursor-pointer">
+            <Calendar className="w-3.5 h-3.5 text-n-600" />
             <span className="hidden sm:inline">Rango personalizado</span>
           </button>
         </div>
 
       </div>
 
-      {/* TÍTULO Y DESCRIPCIÓN DE LA ANTESALA */}
-      <div className="pt-6 pb-6">
+      {/* DEBAJO DE LA BARRA: PÍLDORA DE ESTADO + TÍTULO Y SUBTÍTULO EN RECUADRO SUAVE */}
+      <div className="mb-6 p-5 sm:p-6 rounded-2xl bg-n-100/70 border border-n-200 shadow-xs">
         
-        {/* BADGE DE CONTEO */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-n-100 border border-n-200 text-xs font-bold text-n-600 mb-3">
-          <span className="w-2 h-2 rounded-full bg-s-1 animate-pulse"></span>
+        {/* PÍLDORA DE CONTEO */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-n-50 border border-n-200 text-xs font-bold text-n-700 mb-3">
+          <span className="w-2 h-2 rounded-full bg-s-1 animate-pulse" />
           <span>2 de 6 cadenas en operación</span>
           <span className="text-n-400">·</span>
           <span>1 en implementación</span>
@@ -207,185 +212,237 @@ export const AntesalaCadenas: React.FC<AntesalaCadenasProps> = ({
           const isCafe = chain.id === 'cafe';
           const isArroz = chain.id === 'arroz';
 
-          return (
-            <div
-              key={chain.id}
-              className={`rounded-2xl border p-5 flex flex-col justify-between transition-all duration-200 shadow-xs ${
-                chain.clickable
-                  ? 'bg-n-100 border-n-200 hover:border-n-300'
-                  : 'bg-n-100/60 border-n-200/60'
-              }`}
-            >
-              
-              {/* PARTE SUPERIOR DE LA TARJETA */}
-              <div>
-                
-                {/* CABECERA: NOMBRE Y TAG DE ESTADO */}
-                <div className="flex items-start justify-between gap-3 mb-2">
+          // =========================================================================
+          // 4. TARJETAS ACTIVAS (CACAO, CAFÉ, ARROZ)
+          // =========================================================================
+          if (chain.clickable) {
+            return (
+              <div
+                key={chain.id}
+                className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-xs hover:border-n-300"
+              >
+                <div>
+                  
+                  {/* CABECERA: NOMBRE → BADGE DE ESTADO DEBAJO → DESCRIPCIÓN CORTA */}
                   <div>
-                    <h2 className="text-lg font-bold text-n-950">
+                    <h2 className="text-xl font-bold text-[#1F2922] dark:text-n-950 tracking-tight">
                       {chain.name}
                     </h2>
-                    <p className="text-xs text-n-500 mt-0.5 line-clamp-1">
+
+                    <div className="my-1.5">
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                        isCacao
+                          ? 'bg-s-10 text-s-1 border-s-1/30'
+                          : isCafe
+                          ? 'bg-w-10 text-w-1 border-w-1/30'
+                          : 'bg-i-10 text-i-1 border-i-1/30'
+                      }`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${
+                          isCacao ? 'bg-s-1' : isCafe ? 'bg-w-1' : 'bg-i-1'
+                        }`} />
+                        <span>{chain.statusTag}</span>
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-n-500 mt-0.5">
                       {chain.category}
                     </p>
                   </div>
 
-                  {/* TAG DE ESTADO */}
-                  <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap border flex items-center gap-1.5 ${
-                    isCacao
-                      ? 'bg-s-10 text-s-1 border-s-1/30'
-                      : isCafe
-                      ? 'bg-w-10 text-w-1 border-w-1/30'
-                      : isArroz
-                      ? 'bg-i-10 text-i-1 border-i-1/30'
-                      : 'bg-n-200/60 text-n-400 border-n-300'
-                  }`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${
-                      isCacao ? 'bg-s-1' : isCafe ? 'bg-w-1' : isArroz ? 'bg-i-1' : 'bg-n-400'
-                    }`} />
-                    <span>{chain.statusTag}</span>
-                  </span>
-                </div>
+                  {/* LÍNEA DIVISORIA FINA */}
+                  <hr className="my-3.5 border-n-200" />
 
-                {/* CONTENIDO INTERNO: CONDICIONAL SEGÚN FASE */}
-                {chain.clickable ? (
-                  <div className="mt-4 space-y-4">
+                  {/* CUERPO: GRID 2×2 DE 4 SUB-TARJETAS INTERNAS */}
+                  <div className="grid grid-cols-2 gap-2.5">
                     
-                    {/* BLOQUE DE 4 MÉTRICAS COMPACTAS */}
-                    <div className="grid grid-cols-2 gap-2.5">
-                      
-                      {/* PRODUCCIÓN */}
-                      <div className="p-3 rounded-xl bg-n-50 border border-n-200">
-                        <p className="text-[11px] text-n-500 font-medium">
-                          Producción
-                        </p>
-                        <p className="text-base font-black text-n-950 mt-1">
-                          {chain.production} <span className="text-xs font-normal text-n-400">{chain.productionUnit}</span>
-                        </p>
-                        <p className={`text-[10px] font-bold mt-0.5 flex items-center gap-0.5 ${
+                    {/* 1. PRODUCCIÓN */}
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                      <p className="text-[11px] text-n-500 font-medium">
+                        Producción
+                      </p>
+                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
+                        {chain.production} <span className="text-xs font-normal text-n-400">{chain.productionUnit}</span>
+                      </p>
+                      <div className="mt-1">
+                        <span className={`inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded-full border ${
                           chain.productionPositive 
-                            ? 'text-s-1' 
+                            ? 'bg-s-10 text-s-1 border-s-1/30' 
                             : chain.neutralTrend 
-                            ? 'text-i-1' 
-                            : 'text-e-1'
+                            ? 'bg-i-10 text-i-1 border-i-1/30' 
+                            : 'bg-e-10 text-e-1 border-e-1/30'
                         }`}>
                           {chain.productionPositive ? (
                             <ArrowUpRight className="w-3 h-3" />
                           ) : chain.neutralTrend ? (
-                            <span className="w-1.5 h-1.5 rounded-full bg-i-1 inline-block mr-1"></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-i-1 inline-block mr-0.5" />
                           ) : (
                             <ArrowDownRight className="w-3 h-3" />
                           )}
                           <span>{chain.productionTrend}</span>
-                        </p>
+                        </span>
                       </div>
-
-                      {/* ACOPIO */}
-                      <div className="p-3 rounded-xl bg-n-50 border border-n-200">
-                        <p className="text-[11px] text-n-500 font-medium">
-                          Acopiado
-                        </p>
-                        <p className="text-base font-black text-n-950 mt-1">
-                          {chain.collected} <span className="text-xs font-normal text-n-400">{chain.collectedUnit}</span>
-                        </p>
-                        <p className="text-[10px] text-n-400 mt-0.5">
-                          {chain.collectedMeta}
-                        </p>
-                      </div>
-           
-                      {/* PRODUCTORES */}
-                      <div className="p-3 rounded-xl bg-n-50 border border-n-200">
-                        <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
-                          <Users className="w-3 h-3 text-n-400" /> Productores activos
-                        </p>
-                        <p className="text-base font-black text-n-950 mt-1">
-                          {chain.producers}
-                        </p>
-                        <p className="text-[10px] text-n-400 mt-0.5">
-                          {chain.producersSub}
-                        </p>
-                      </div>
-
-                      {/* ALERTAS */}
-                      <div className="p-3 rounded-xl bg-n-50 border border-n-200">
-                        <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
-                          <ShieldAlert className="w-3 h-3 text-w-1" /> Alertas abiertas
-                        </p>
-                        <p className="text-base font-black text-n-950 mt-1 flex items-center gap-2">
-                          <span>{chain.alerts}</span>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold border ${
-                            chain.alertsTag === 'Requiere atención'
-                              ? 'bg-w-10 text-w-1 border-w-1/30'
-                              : 'bg-i-10 text-i-1 border-i-1/30'
-                          }`}>
-                            {chain.alertsTag}
-                          </span>
-                        </p>
-                        <p className="text-[10px] text-n-400 mt-0.5">
-                          {chain.alertsSub}
-                        </p>
-                      </div>
-
                     </div>
 
-                    {/* BADGES INFERIORES: ACTUALIZADO Y SELLO */}
-                    <div className="flex items-center justify-between text-[11px] text-n-400 pt-1">
-                      <span>{chain.updated}</span>
-                      <span className="font-bold text-s-1 bg-s-10 border border-s-1/30 px-2 py-0.5 rounded text-[10px]">
-                        {chain.badgeExtra}
-                      </span>
+                    {/* 2. ACOPIADO */}
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                      <p className="text-[11px] text-n-500 font-medium">
+                        Acopiado
+                      </p>
+                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
+                        {chain.collected} <span className="text-xs font-normal text-n-400">{chain.collectedUnit}</span>
+                      </p>
+                      <p className="text-[10px] text-n-400 mt-1">
+                        {chain.collectedMeta}
+                      </p>
+                    </div>
+
+                    {/* 3. PRODUCTORES ACTIVOS */}
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                      <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
+                        <Users className="w-3 h-3 text-n-400" />
+                        <span>Productores activos</span>
+                      </p>
+                      <p className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950 mt-1">
+                        {chain.producers}
+                      </p>
+                      <p className="text-[10px] text-n-400 mt-1">
+                        {chain.producersSub}
+                      </p>
+                    </div>
+
+                    {/* 4. ALERTAS ABIERTAS */}
+                    <div className="p-3 rounded-xl bg-n-50 border border-n-200 flex flex-col justify-between">
+                      <p className="text-[11px] text-n-500 font-medium flex items-center gap-1">
+                        <ShieldAlert className="w-3 h-3 text-w-1" />
+                        <span>Alertas abiertas</span>
+                      </p>
+                      <div className="flex items-center gap-1.5 mt-1">
+                        <span className="text-base sm:text-lg font-extrabold text-[#2C302D] dark:text-n-950">
+                          {chain.alerts}
+                        </span>
+                        <span className={`inline-flex items-center gap-0.5 text-[10px] px-1.5 py-0.2 rounded-full font-bold border ${
+                          chain.alertsTag === 'Requiere atención'
+                            ? 'bg-w-10 text-w-1 border-w-1/30'
+                            : 'bg-i-10 text-i-1 border-i-1/30'
+                        }`}>
+                          <AlertTriangle className="w-2.5 h-2.5" />
+                          <span>{chain.alertsTag}</span>
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-n-400 mt-1">
+                        {chain.alertsSub}
+                      </p>
                     </div>
 
                   </div>
-                ) : (
-                  
-                  /* BLOQUE PARA CADENAS EN FASE PRELIMINAR (MAÍZ, CAÑA, PALMA) */
-                  <div className="py-8 text-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-n-200 text-n-400 flex items-center justify-center mx-auto">
-                      <Lock className="w-5 h-5" />
-                    </div>
-                    <p className="text-xs font-bold text-n-700">
-                      {chain.statusDesc}
-                    </p>
-                    <p className="text-[11px] text-n-500 max-w-xs mx-auto leading-relaxed">
-                      {chain.detailDesc}
-                    </p>
+
+                  {/* LÍNEA DIVISORIA FINA */}
+                  <hr className="my-3.5 border-n-200" />
+
+                  {/* PIE: ACTUALIZADO HACE X A LA IZQ Y METADATO A LA DER */}
+                  <div className="flex items-center justify-between text-[11px] text-n-400 pt-0.5">
+                    <span>{chain.updated}</span>
+                    <span className={`font-bold px-2 py-0.5 rounded-full border text-[10px] ${
+                      isCacao 
+                        ? 'bg-s-10 text-s-1 border-s-1/30' 
+                        : isCafe 
+                        ? 'bg-w-10 text-w-1 border-w-1/30' 
+                        : 'bg-i-10 text-i-1 border-i-1/30'
+                    }`}>
+                      {chain.badgeExtra}
+                    </span>
                   </div>
 
-                )}
+                </div>
+
+                {/* BOTÓN INFERIOR DE ACCIÓN: VERDE LIMA SÓLIDO PARA CACAO Y CAFÉ; OUTLINE VERDE PARA ARROZ */}
+                <div className="mt-4 pt-1">
+                  {isArroz ? (
+                    <button
+                      onClick={() => alert("Visualizando implementación de Arroz (5 de 8 zonas)")}
+                      className="w-full py-2.5 px-4 rounded-xl border border-y-600 hover:bg-y-50/15 text-y-600 font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Layers className="w-3.5 h-3.5 text-y-600" />
+                      <span>{chain.btnText}</span>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        if (isCacao) {
+                          onSelectChain('cacao');
+                        } else {
+                          alert(`Visualizando módulo de ${chain.name}`);
+                        }
+                      }}
+                      className="w-full py-2.5 px-4 rounded-xl bg-y-400 hover:bg-y-500 active:bg-y-600 text-[#1F2922] font-black text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <span>{chain.btnText}</span>
+                      <span className="font-mono text-sm leading-none">›</span>
+                    </button>
+                  )}
+                </div>
+
+              </div>
+            );
+          }
+
+          // =========================================================================
+          // 5. TARJETAS DESACTIVADAS (MAÍZ, CAÑA DE AZÚCAR, PALMA ACEITERA)
+          // =========================================================================
+          return (
+            <div
+              key={chain.id}
+              className="rounded-2xl border border-n-200 bg-n-100 p-5 flex flex-col justify-between transition-all duration-200 shadow-xs"
+            >
+              <div>
+                {/* CABECERA: NOMBRE → PILL PRÓXIMAMENTE → DESCRIPCIÓN */}
+                <div>
+                  <h2 className="text-xl font-bold text-n-600 tracking-tight">
+                    {chain.name}
+                  </h2>
+
+                  <div className="my-1.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-n-200 bg-n-50 text-n-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-n-400" />
+                      <span>{chain.statusTag}</span>
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-n-400 mt-0.5">
+                    {chain.category}
+                  </p>
+                </div>
+
+                {/* LÍNEA DIVISORIA FINA */}
+                <hr className="my-3.5 border-n-200" />
+
+                {/* RECUADRO CENTRAL CON BORDE FINO */}
+                <div className="p-5 rounded-xl border border-n-200 bg-n-50/60 text-center my-3">
+                  <div className="w-10 h-10 rounded-full bg-n-200/50 text-n-400 flex items-center justify-center mx-auto mb-2">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <p className="text-xs font-bold text-n-600">
+                    {chain.statusDesc}
+                  </p>
+                  <p className="text-[11px] text-n-400 mt-1 leading-relaxed max-w-xs mx-auto">
+                    {chain.detailDesc}
+                  </p>
+                </div>
+
+                {/* LÍNEA DIVISORIA FINA */}
+                <hr className="my-3.5 border-n-200" />
+
               </div>
 
-              {/* BOTÓN INFERIOR DE ACCIÓN */}
-              <div className="mt-4 pt-3 border-t border-n-200">
-                {chain.clickable ? (
-                  <button
-                    onClick={() => {
-                      if (isCacao) {
-                        onSelectChain('cacao');
-                      } else {
-                        alert(`Visualizando módulo de ${chain.name}`);
-                      }
-                    }}
-                    className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 ${
-                      isCacao || isCafe
-                        ? 'bg-y-400 hover:bg-y-500 text-n-950 font-black cursor-pointer'
-                        : 'border border-n-300 hover:border-y-600 text-n-950 hover:text-y-600 bg-n-50'
-                    }`}
-                  >
-                    {isArroz && <Layers className="w-3.5 h-3.5 text-y-600" />}
-                    <span>{chain.btnText}</span>
-                    {(isCacao || isCafe) && <span className="font-mono">›</span>}
-                  </button>
-                ) : (
-                  <button
-                    disabled
-                    className="w-full py-2.5 px-4 rounded-xl border border-n-200 bg-n-200/50 text-n-400 text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
-                  >
-                    <Lock className="w-3.5 h-3.5 text-n-400" />
-                    <span>{chain.btnText}</span>
-                  </button>
-                )}
+              {/* BOTÓN GRIS DESHABILITADO: 🔒 ACCESO NO DISPONIBLE */}
+              <div className="mt-4 pt-1">
+                <button
+                  disabled
+                  className="w-full py-2.5 px-4 rounded-xl border border-n-200 bg-n-200/40 text-n-400 text-xs font-bold cursor-not-allowed flex items-center justify-center gap-1.5"
+                >
+                  <Lock className="w-3.5 h-3.5 text-n-400" />
+                  <span>{chain.btnText}</span>
+                </button>
               </div>
 
             </div>
